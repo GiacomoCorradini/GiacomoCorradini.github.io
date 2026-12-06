@@ -40,6 +40,10 @@ html {
     scroll-behavior: smooth;
 }
 
+section {
+    scroll-margin-top: 70px;
+}
+
 .container {
     max-width: 1200px;
     margin: 0 auto;
@@ -74,6 +78,11 @@ html {
     border-bottom: 1px solid var(--border-color);
     z-index: 1000;
     transition: all 0.3s ease;
+}
+
+.navbar.scrolled {
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: var(--shadow);
 }
 
 .nav-container {
@@ -134,6 +143,9 @@ html {
     display: none;
     flex-direction: column;
     cursor: pointer;
+    background: none;
+    border: none;
+    padding: 4px;
 }
 
 .bar {
@@ -157,17 +169,18 @@ html {
 .hero::before {
     content: '';
     position: absolute;
-    bottom: 8px;
-    left: -60px;
-    width: 90px;
+    bottom: 2px;
+    left: 0;
+    width: 182px;
     height: 40px;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 80'%3E%3Cdefs%3E%3ClinearGradient id='ferrariRed' x1='0%25' y1='30%25' x2='100%25' y2='70%25'%3E%3Cstop offset='0%25' style='stop-color:%23DC143C'/%3E%3Cstop offset='30%25' style='stop-color:%23FF1744'/%3E%3Cstop offset='60%25' style='stop-color:%23E53935'/%3E%3Cstop offset='100%25' style='stop-color:%23B71C1C'/%3E%3C/linearGradient%3E%3ClinearGradient id='bodyHighlight' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23FF5252'/%3E%3Cstop offset='40%25' style='stop-color:%23E53935'/%3E%3Cstop offset='100%25' style='stop-color:%239C1B1B'/%3E%3C/linearGradient%3E%3ClinearGradient id='bodyShadow' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23B71C1C'/%3E%3Cstop offset='100%25' style='stop-color:%23651818'/%3E%3C/linearGradient%3E%3CradialGradient id='tireGrad' cx='50%25' cy='40%25' r='60%25'%3E%3Cstop offset='0%25' style='stop-color:%234A4A4A'/%3E%3Cstop offset='60%25' style='stop-color:%232A2A2A'/%3E%3Cstop offset='100%25' style='stop-color:%23111'/%3E%3C/radialGradient%3E%3CradialGradient id='rimGrad' cx='30%25' cy='30%25' r='70%25'%3E%3Cstop offset='0%25' style='stop-color:%23BBB'/%3E%3Cstop offset='50%25' style='stop-color:%23888'/%3E%3Cstop offset='100%25' style='stop-color:%23444'/%3E%3C/radialGradient%3E%3CradialGradient id='brakeGrad' cx='40%25' cy='30%25' r='60%25'%3E%3Cstop offset='0%25' style='stop-color:%23FFD700'/%3E%3Cstop offset='70%25' style='stop-color:%23CC9900'/%3E%3Cstop offset='100%25' style='stop-color:%23996600'/%3E%3C/radialGradient%3E%3C/defs%3E%3C!-- Front wing assembly --%3E%3Cpath fill='%231A1A1A' d='M2 55 L12 51 L18 52 L24 54 L30 55 L28 57 L22 58 L16 59 L10 59 L2 57'/%3E%3Cpath fill='%23333' d='M4 54 L14 52 L20 53 L26 54.5 L28 55.5 L26 56.5 L20 57 L14 57 L4 56'/%3E%3Cpath fill='%23555' d='M6 54.2 L16 52.5 L22 53.2 L26 54.8 L22 55.8 L16 56.2 L6 55.2'/%3E%3Cpath fill='%23777' d='M8 54.5 L18 53 L20 54.5 L18 55.5 L8 54.5'/%3E%3C!-- Nose cone with realistic Ferrari shape --%3E%3Cpath fill='url(%23ferrariRed)' d='M30 53 L42 51 L50 52 L54 54 L54 56 L50 58 L42 59 L30 57'/%3E%3Cpath fill='url(%23bodyHighlight)' d='M30 53 L42 51 L50 52 L54 54 L50 53 L42 52 L30 53'/%3E%3Cpath fill='url(%23bodyShadow)' d='M30 57 L42 59 L50 58 L54 56 L50 57 L42 58 L30 57'/%3E%3C!-- Main monocoque with Ferrari curves --%3E%3Cpath fill='url(%23ferrariRed)' d='M50 50 L62 48 L85 47 L110 48 L125 50 L132 54 L132 56 L125 60 L110 62 L85 63 L62 62 L50 60'/%3E%3Cpath fill='url(%23bodyHighlight)' d='M50 50 L62 48 L85 47 L110 48 L125 50 L132 54 L125 51 L110 49 L85 48 L62 49 L50 51'/%3E%3Cpath fill='url(%23bodyShadow)' d='M50 60 L62 62 L85 63 L110 62 L125 60 L132 56 L125 59 L110 61 L85 62 L62 61 L50 60'/%3E%3C!-- Cockpit opening with depth --%3E%3Cpath fill='%23000' d='M65 45 L78 43 L95 43 L108 45 L112 48 L108 50 L95 49 L78 49 L65 48'/%3E%3Cpath fill='%23111' d='M67 46 L80 44 L93 44 L106 46 L110 48 L106 49 L93 48 L80 48 L67 48'/%3E%3Cpath fill='%23222' d='M69 47 L82 45.5 L91 45.5 L104 47 L108 48 L104 48.5 L91 47.5 L82 47.5 L69 47.5'/%3E%3C!-- Modern halo device with realistic titanium --%3E%3Cpath fill='%23D0D0D0' stroke='%23A0A0A0' stroke-width='0.8' d='M70 43 Q86.5 32 103 43'/%3E%3Cpath fill='%23E8E8E8' stroke='%23C0C0C0' stroke-width='0.6' d='M86.5 32 L86.5 43'/%3E%3Ccircle fill='%23BBB' cx='86.5' cy='34' r='1.2'/%3E%3Cpath fill='%23CCC' d='M84 38 L89 38 L89 41 L84 41'/%3E%3C!-- Side pods with realistic air intakes --%3E%3Cpath fill='url(%23ferrariRed)' d='M54 52 L68 51 L90 51 L115 52 L120 54 L120 56 L115 58 L90 59 L68 59 L54 58'/%3E%3Cpath fill='url(%23bodyHighlight)' d='M54 52 L68 51 L90 51 L115 52 L120 54 L115 53 L90 52 L68 52 L54 53'/%3E%3Cpath fill='%23000' d='M58 53 L66 52.5 L66 56.5 L58 57'/%3E%3Cpath fill='%23111' d='M59 53.5 L65 53 L65 56 L59 56.5'/%3E%3Cpath fill='%23000' d='M85 52.5 L95 52 L95 58 L85 57.5'/%3E%3Cpath fill='%23111' d='M86 53 L94 52.5 L94 57.5 L86 57'/%3E%3C!-- Engine cover with heat vents --%3E%3Cpath fill='url(%23ferrariRed)' d='M95 47 L115 46 L125 48 L122 51 L115 50 L95 50'/%3E%3Cpath fill='url(%23bodyHighlight)' d='M95 47 L115 46 L125 48 L115 47 L95 47.5'/%3E%3Cpath fill='%231A1A1A' d='M100 48 L106 47.5 L106 49.5 L100 49.5'/%3E%3Cpath fill='%231A1A1A' d='M109 48 L115 47.5 L115 49.5 L109 49.5'/%3E%3Cpath fill='%23333' d='M101 48.2 L105 47.8 L105 49.2 L101 49.2'/%3E%3Cpath fill='%23333' d='M110 48.2 L114 47.8 L114 49.2 L110 49.2'/%3E%3C!-- Front wheel with Pirelli tire detail --%3E%3Ccircle fill='url(%23tireGrad)' cx='40' cy='55' r='13'/%3E%3Ccircle fill='url(%23brakeGrad)' cx='40' cy='55' r='10'/%3E%3Ccircle fill='url(%23rimGrad)' cx='40' cy='55' r='7'/%3E%3Ccircle fill='%23999' cx='40' cy='55' r='4'/%3E%3Cpath fill='%23DDD' d='M36 51 L44 51 L44 59 L36 59 L36 55'/%3E%3Cpath fill='%23AAA' d='M36 55 L44 55'/%3E%3Cpath fill='%23AAA' d='M40 51 L40 59'/%3E%3Cpath fill='%23666' d='M37 52 L43 52 L43 58 L37 58'/%3E%3C!-- Rear wheel with larger brake disc --%3E%3Ccircle fill='url(%23tireGrad)' cx='120' cy='55' r='15'/%3E%3Ccircle fill='url(%23brakeGrad)' cx='120' cy='55' r='12'/%3E%3Ccircle fill='url(%23rimGrad)' cx='120' cy='55' r='9'/%3E%3Ccircle fill='%23AAA' cx='120' cy='55' r='6'/%3E%3Cpath fill='%23DDD' d='M114 49 L126 49 L126 61 L114 61 L114 55'/%3E%3Cpath fill='%23BBB' d='M114 55 L126 55'/%3E%3Cpath fill='%23BBB' d='M120 49 L120 61'/%3E%3Cpath fill='%23888' d='M115 50 L125 50 L125 60 L115 60'/%3E%3Cpath fill='%23999' d='M116 51 L124 51 L124 59 L116 59'/%3E%3C!-- Multi-element rear wing with DRS --%3E%3Cpath fill='%231A1A1A' d='M132 40 L142 37 L155 40 L153 45 L142 48 L132 45'/%3E%3Cpath fill='%23333' d='M134 42 L140 39 L151 42 L149 44 L140 46 L134 44'/%3E%3Cpath fill='%23555' d='M136 43 L144 41 L149 43 L147 44 L144 45 L136 44'/%3E%3Cpath fill='none' stroke='%23777' stroke-width='0.5' d='M135 41 L150 41 M135 43 L150 43 M135 45 L150 45'/%3E%3Cpath fill='%23444' d='M141 37 L143 37 L143 48 L141 48'/%3E%3C!-- Suspension with realistic components --%3E%3Cpath fill='%23333' d='M34 52 L40 50 L44 52 L40 54 L34 52'/%3E%3Cpath fill='%23555' d='M114 52 L120 50 L124 52 L120 54 L114 52'/%3E%3Cpath fill='%23666' d='M36 53 L42 51.5 L42 53.5 L36 53'/%3E%3Cpath fill='%23666' d='M116 53 L122 51.5 L122 53.5 L116 53'/%3E%3Cpath fill='%23888' d='M38 52.5 L41 51.8 L41 53.2 L38 52.5'/%3E%3Cpath fill='%23888' d='M118 52.5 L121 51.8 L121 53.2 L118 52.5'/%3E%3C!-- Ferrari racing livery details --%3E%3Cpath fill='%23FFFFFF' d='M56 53 L64 52.5 L64 56.5 L56 57'/%3E%3Cpath fill='%23FFFFFF' d='M76 52.5 L84 52 L84 58 L76 57.5'/%3E%3Ctext x='58' y='55.5' fill='%23000' font-size='2.5' font-weight='bold'%3E16%3C/text%3E%3C!-- Racing stripes --%3E%3Cpath fill='%23FFFFFF' d='M62 50 L85 49.5 L85 50.5 L62 51'/%3E%3Cpath fill='%23FFFFFF' d='M90 59 L110 58.5 L110 59.5 L90 60'/%3E%3C!-- Aerodynamic flow guides --%3E%3Cpath fill='%23000' d='M52 54 L56 53.5 L56 54.5 L52 55'/%3E%3Cpath fill='%23000' d='M88 53.5 L94 53 L94 55 L88 55.5'/%3E%3Cpath fill='%23000' d='M105 54 L110 53.5 L110 55.5 L105 56'/%3E%3C!-- Ferrari prancing horse logo area --%3E%3Cpath fill='%23FFD700' d='M98 50.5 L102 50 L102 52 L98 52.5'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%2712%200%20228%2050%27%3E%3Cpath%20d%3D%27M%2040%2044%20H%20205.3%20L%20209.3%2046.5%20H%2040%20Z%27%20fill%3D%27%23111827%27%2F%3E%3Cpath%20d%3D%27M%2030%2030%20L%2048%2030%20L%2048%2044%20L%2036%2044%20Q%2030%2040%2030%2030%20Z%27%20fill%3D%27%231f2937%27%2F%3E%3Crect%20x%3D%2715%27%20y%3D%273%27%20width%3D%273.5%27%20height%3D%2724%27%20rx%3D%271%27%20fill%3D%27%23111827%27%2F%3E%3Cpath%20d%3D%27M16%205%20H43%20Q44%208%2042%209%20H16%20Z%27%20fill%3D%27%23111827%27%2F%3E%3Cpath%20d%3D%27M16%2011%20H41%20Q42%2013.5%2040%2014%20H16%20Z%27%20fill%3D%27%23dc2626%27%2F%3E%3Crect%20x%3D%2735%27%20y%3D%2713%27%20width%3D%273.5%27%20height%3D%2716%27%20fill%3D%27%23374151%27%2F%3E%3Cpath%20d%3D%27M%2034%2033%20Q%2036%2027%2050%2026%20L%2090.5%2024%20Q%2098%2023%20101%2017%20L%20103.5%207.5%20Q%20106.5%205.5%20112.5%206.5%20L%20116.5%2014%20Q%20119.5%2019%20124.5%2021%20L%20152.5%2021.5%20Q%20162.1%2022.5%20172.9%2027%20L%20221.3%2034.5%20Q%20225.3%2036%20222.3%2038.5%20L%20197.3%2040.5%20L%2057.5%2041%20Q%2040%2041%2034%2033%20Z%27%20fill%3D%27%23dc2626%27%2F%3E%3Cpath%20d%3D%27M%2036%2036%20L%20221.3%2037.5%20Q%20224.3%2038%20222.3%2038.5%20L%20197.3%2040.5%20L%2057.5%2041%20Q%2042%2041%2036%2036%20Z%27%20fill%3D%27%23991b1b%27%2F%3E%3Cpath%20d%3D%27M%2071%2033%20Q%2072.5%2028%2081.5%2027.5%20L%20118.5%2027%20Q%20126.5%2027.5%20132.5%2030%20L%20132.5%2034.5%20L%2071%2034.5%20Z%27%20fill%3D%27%23f8fafc%27%2F%3E%3Cpath%20d%3D%27M%20199.3%2034%20L%20221.3%2034.5%20Q%20225.3%2036%20222.3%2038.5%20L%20203.3%2039.5%20Z%27%20fill%3D%27%23f8fafc%27%2F%3E%3Cpath%20d%3D%27M%20104%208%20Q%20106.5%206.3%20111.5%207%20L%20113%2010%20L%20103.5%2010.5%20Z%27%20fill%3D%27%23111827%27%2F%3E%3Cpath%20d%3D%27M%20122.5%2021.5%20Q%20132.5%2018%20146.5%2021.8%20Z%27%20fill%3D%27%23111827%27%2F%3E%3Ccircle%20cx%3D%27130.5%27%20cy%3D%2716.5%27%20r%3D%275.6%27%20fill%3D%27%23facc15%27%2F%3E%3Crect%20x%3D%27131.5%27%20y%3D%2714.4%27%20width%3D%275.4%27%20height%3D%272.6%27%20rx%3D%271%27%20fill%3D%27%23111827%27%2F%3E%3Cpath%20d%3D%27M%20119.5%2021%20Q%20128.5%2010.5%20148.5%2020%20M%20148.5%2020%20L%20152.5%2022%27%20stroke%3D%27%23111827%27%20stroke-width%3D%272.2%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M%20193.3%2042.5%20H%20236.3%20V%2046.5%20H%20191.3%20Z%27%20fill%3D%27%23111827%27%2F%3E%3Cpath%20d%3D%27M%20199.3%2039.5%20H%20233.3%20L%20233.3%2042.5%20H%20197.3%20Z%27%20fill%3D%27%23374151%27%2F%3E%3Crect%20x%3D%27233.3%27%20y%3D%2734%27%20width%3D%274.5%27%20height%3D%2712.5%27%20rx%3D%271%27%20fill%3D%27%23111827%27%2F%3E%3Ccircle%20cx%3D%2748%27%20cy%3D%2730%27%20r%3D%2718%27%20fill%3D%27%230b0b0b%27%2F%3E%3Ccircle%20cx%3D%2748%27%20cy%3D%2730%27%20r%3D%2712%27%20fill%3D%27%23374151%27%2F%3E%3Ccircle%20cx%3D%2748%27%20cy%3D%2730%27%20r%3D%2712%27%20fill%3D%27none%27%20stroke%3D%27%23dc2626%27%20stroke-width%3D%271.4%27%2F%3E%3Ccircle%20cx%3D%2748%27%20cy%3D%2730%27%20r%3D%273%27%20fill%3D%27%239ca3af%27%2F%3E%3Ccircle%20cx%3D%27187.3%27%20cy%3D%2730%27%20r%3D%2718%27%20fill%3D%27%230b0b0b%27%2F%3E%3Ccircle%20cx%3D%27187.3%27%20cy%3D%2730%27%20r%3D%2712%27%20fill%3D%27%23374151%27%2F%3E%3Ccircle%20cx%3D%27187.3%27%20cy%3D%2730%27%20r%3D%2712%27%20fill%3D%27none%27%20stroke%3D%27%23dc2626%27%20stroke-width%3D%271.4%27%2F%3E%3Ccircle%20cx%3D%27187.3%27%20cy%3D%2730%27%20r%3D%273%27%20fill%3D%27%239ca3af%27%2F%3E%3C%2Fsvg%3E");
     background-size: contain;
     background-repeat: no-repeat;
-    animation: raceStart 6s linear infinite;
+    transform: translateX(-200px);
+    animation: raceStart 8s linear 0.5s infinite;
     z-index: 2;
-    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5));
-    transform: scaleX(-1);
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
+    pointer-events: none;
 }
 
 /* Track line at bottom */
@@ -179,11 +192,10 @@ html {
     right: 0;
     height: 30px;
     background: linear-gradient(to bottom,
-        transparent 0%,
-        rgba(0,0,0,0.1) 30%,
-        #2a2a2a 60%,
-        #1a1a1a 100%
-    );
+            transparent 0%,
+            rgba(0, 0, 0, 0.1) 30%,
+            #2a2a2a 60%,
+            #1a1a1a 100%);
     z-index: 0;
 }
 
@@ -196,54 +208,26 @@ html {
     right: 0;
     height: 2px;
     background: repeating-linear-gradient(90deg,
-        transparent 0%,
-        transparent 40%,
-        rgba(255,255,255,0.7) 40%,
-        rgba(255,255,255,0.7) 60%,
-        transparent 60%,
-        transparent 100%
-    );
+            transparent 0%,
+            transparent 40%,
+            rgba(255, 255, 255, 0.7) 40%,
+            rgba(255, 255, 255, 0.7) 60%,
+            transparent 60%,
+            transparent 100%);
     background-size: 60px 2px;
     z-index: 1;
     pointer-events: none;
-    animation: roadScroll 3s linear infinite;
 }
 
-/* Animated road markings */
-@keyframes roadScroll {
-    0% {
-        background-position: 0 0;
-    }
-    100% {
-        background-position: -60px 0;
-    }
-}
 
 @keyframes raceStart {
     0% {
-        left: -60px;
-        transform: scaleX(-1) scale(1);
-        opacity: 1;
+        transform: translateX(-200px);
     }
-    15% {
-        left: 15%;
-        transform: scaleX(-1) scale(1.1);
-        opacity: 1;
-    }
-    50% {
-        left: 50%;
-        transform: scaleX(-1) scale(1);
-        opacity: 1;
-    }
-    85% {
-        left: 85%;
-        transform: scaleX(-1) scale(0.7);
-        opacity: 0.8;
-    }
+
+    50%,
     100% {
-        left: calc(100% + 60px);
-        transform: scaleX(-1) scale(0.4);
-        opacity: 0;
+        transform: translateX(calc(100vw + 10px));
     }
 }
 
@@ -277,18 +261,12 @@ html {
     opacity: 0.9;
 }
 
-.hero-description {
+.hero-tagline {
     font-size: 1.125rem;
-    margin-bottom: 2rem;
-    opacity: 0.8;
-    line-height: 1.7;
-}
-
-.hero-buttons {
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
-    margin-bottom: 2rem;
+    line-height: 1.6;
+    margin-bottom: 1.75rem;
+    opacity: 0.85;
+    max-width: 36rem;
 }
 
 .hero-social {
@@ -320,38 +298,6 @@ html {
 
 .hero-social-link svg {
     fill: currentColor;
-}
-
-.btn {
-    display: inline-block;
-    padding: 12px 24px;
-    border-radius: 8px;
-    text-decoration: none;
-    font-weight: 500;
-    transition: all 0.3s ease;
-    border: 2px solid transparent;
-}
-
-.btn-primary {
-    background: white;
-    color: var(--primary-color);
-}
-
-.btn-primary:hover {
-    background: transparent;
-    color: white;
-    border-color: white;
-}
-
-.btn-outline {
-    background: transparent;
-    color: white;
-    border-color: white;
-}
-
-.btn-outline:hover {
-    background: white;
-    color: var(--primary-color);
 }
 
 .hero-image {
@@ -393,12 +339,16 @@ section {
 }
 
 /* Subtle background patterns for alternating sections */
-.about, .experience, .contact {
-    background: var(--background-light);
+.about,
+.experience,
+.contact {
+    background: var(--background-white);
     position: relative;
 }
 
-.about::before, .experience::before, .contact::before {
+.about::before,
+.experience::before,
+.contact::before {
     content: '';
     position: absolute;
     top: 0;
@@ -455,35 +405,9 @@ section {
     line-height: 1.7;
 }
 
-.about-stats {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-}
-
-.stat {
-    text-align: center;
-    padding: 1.5rem;
-    background: white;
-    border-radius: 12px;
-    box-shadow: var(--shadow);
-}
-
-.stat h3 {
-    font-size: 2.5rem;
-    font-weight: 700;
-    color: var(--primary-color);
-    margin-bottom: 0.5rem;
-}
-
-.stat p {
-    color: var(--text-light);
-    font-weight: 500;
-}
-
 /* Education Section */
 .education {
-    background: var(--background-white);
+    background: var(--background-light);
     padding: 20px 0;
 }
 
@@ -664,50 +588,9 @@ section {
     font-weight: 600;
 }
 
-/* Skills Section */
-.skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
-}
-
-.skill-category {
-    background: white;
-    padding: 2rem;
-    border-radius: 12px;
-    box-shadow: var(--shadow);
-    transition: transform 0.3s ease;
-}
-
-.skill-category:hover {
-    transform: translateY(-5px);
-}
-
-.skill-category h3 {
-    font-size: 1.5rem;
-    font-weight: 600;
-    margin-bottom: 1.5rem;
-    color: var(--text-dark);
-}
-
-.skill-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-}
-
-.skill-tag {
-    padding: 8px 16px;
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-    color: white;
-    border-radius: 20px;
-    font-size: 0.875rem;
-    font-weight: 500;
-}
-
 /* Experience Section */
 .experience {
-    background: var(--background-light);
+    background: var(--background-white);
 }
 
 .experience-list {
@@ -759,8 +642,8 @@ section {
     border: 2px solid var(--border-color);
 }
 
-/* Special styling for DRIVEWISE logo to make it visible */
-.experience-logo-img[src*="avatars.githubusercontent.com/u/130678805"] {
+/* Dark background for light logos (e.g. DRIVEWISE) */
+.experience-logo-img.logo-dark-bg {
     background: var(--text-dark);
     border-color: var(--text-dark);
 }
@@ -810,12 +693,15 @@ section {
     transform: translate(2px, -2px);
 }
 
-.experience-period {
+.experience-period,
+.experience-item .experience-period,
+.education-item .experience-period {
     color: var(--text-light);
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     font-weight: 500;
-    font-style: italic;
-    margin: 0;
+    font-style: normal;
+    margin: 0.15rem 0 0;
+    font-variant-numeric: tabular-nums;
 }
 
 .experience-item p {
@@ -829,6 +715,41 @@ section {
     margin-bottom: 0;
 }
 
+.teaching-list {
+    list-style: none;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.teaching-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    color: var(--text-medium);
+}
+
+.teaching-role {
+    flex-shrink: 0;
+    min-width: 9.5rem;
+    color: var(--text-light);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.teaching-course {
+    flex: 1;
+}
+
+.teaching-years {
+    flex-shrink: 0;
+    color: var(--text-light);
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+}
+
 .experience-item p strong {
     color: var(--text-dark);
     font-weight: 600;
@@ -837,80 +758,6 @@ section {
 /* Projects Section */
 .projects {
     background: var(--background-light);
-}
-
-.projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-    gap: 2rem;
-}
-
-.project-card {
-    background: white;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: var(--shadow);
-    transition: all 0.3s ease;
-}
-
-.project-card:hover {
-    transform: translateY(-10px);
-    box-shadow: var(--shadow-lg);
-}
-
-.project-image img {
-    width: 100%;
-    height: 250px;
-    object-fit: cover;
-}
-
-.project-content {
-    padding: 1.5rem;
-}
-
-.project-content h3 {
-    font-size: 1.5rem;
-    font-weight: 600;
-    margin-bottom: 1rem;
-    color: var(--text-dark);
-}
-
-.project-content p {
-    color: var(--text-light);
-    margin-bottom: 1.5rem;
-    line-height: 1.6;
-}
-
-.project-tech {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 1.5rem;
-}
-
-.tech-tag {
-    padding: 4px 12px;
-    background: var(--background-light);
-    color: var(--text-dark);
-    border-radius: 12px;
-    font-size: 0.75rem;
-    font-weight: 500;
-}
-
-.project-links {
-    display: flex;
-    gap: 1rem;
-}
-
-.project-link {
-    color: var(--primary-color);
-    text-decoration: none;
-    font-weight: 500;
-    transition: color 0.3s ease;
-}
-
-.project-link:hover {
-    color: var(--secondary-color);
 }
 
 /* Publications & Research Section */
@@ -983,6 +830,19 @@ section {
     text-align: center;
 }
 
+.publication-group-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-medium);
+    margin: 2.5rem 0 1.25rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.publication-group-title:first-of-type {
+    margin-top: 0;
+}
+
 .publication-item {
     background: white;
     border-radius: 16px;
@@ -1004,12 +864,13 @@ section {
 
 .publication-media {
     flex-shrink: 0;
-    width: 280px;
+    width: 380px;
     display: flex;
     background: var(--background-gray);
 }
 
-.publication-image, .publication-video {
+.publication-image,
+.publication-video {
     width: 100%;
     height: 240px;
     object-fit: contain;
@@ -1022,8 +883,74 @@ section {
     background: var(--background-gray);
 }
 
+.software-rows {
+    max-width: 1000px;
+    margin: 0 auto;
+    list-style: none;
+    padding: 0;
+    border-top: 1px solid var(--border-light);
+}
+
+.software-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 1.25rem 0.5rem;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.software-info {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+}
+
+.software-name {
+    font-weight: 600;
+    color: var(--text-dark);
+    text-decoration: none;
+}
+
+.software-name:hover {
+    color: var(--primary-color);
+}
+
+.software-desc {
+    color: var(--text-light);
+    font-size: 0.95rem;
+}
+
+.software-links {
+    display: flex;
+    gap: 1.25rem;
+    flex-shrink: 0;
+}
+
+.software-links a {
+    color: var(--primary-color);
+    font-weight: 500;
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+.software-links a:hover {
+    color: var(--secondary-color);
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .software-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+}
+
 .publication-content {
     flex: 1;
+    min-width: 0;
     padding: 2rem;
     display: flex;
     flex-direction: column;
@@ -1045,6 +972,31 @@ section {
     font-size: 0.95rem;
 }
 
+.publication-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: -0.25rem 0 0.75rem;
+}
+
+.publication-badge {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    background: var(--background-light);
+    border: 1px solid var(--border-color);
+    color: var(--secondary-color);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.publication-authors strong {
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
 .publication-venue {
     font-weight: 500;
     color: var(--text-medium);
@@ -1054,8 +1006,9 @@ section {
 
 .publication-venue-row {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 1rem;
+    gap: 0.75rem 1rem;
     margin-bottom: 0;
 }
 
@@ -1063,6 +1016,7 @@ section {
     display: flex;
     gap: 0.75rem;
     flex-wrap: wrap;
+    flex-shrink: 0;
 }
 
 .publication-link {
@@ -1098,61 +1052,71 @@ section {
     margin-right: 0.25rem;
 }
 
-.publication-placeholder {
-    background: var(--background-light);
-    padding: 3rem 2rem;
-    border-radius: 12px;
-    text-align: center;
-    color: var(--text-light);
-    border: 2px dashed var(--border-color);
-    margin: 2rem 0;
-    transition: all 0.3s ease;
+.bibtex-toggle {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    background: linear-gradient(135deg, #4b5563 0%, #374151 100%);
 }
 
-.publication-placeholder:hover {
-    border-color: var(--primary-color);
+.bibtex-toggle:hover,
+.bibtex-toggle[aria-expanded="true"] {
+    background: linear-gradient(135deg, #374151 0%, #1f2937 100%);
+}
+
+.bibtex-box {
+    position: relative;
+    margin-top: 1rem;
+    background: var(--background-gray);
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+}
+
+.bibtex-box pre {
+    margin: 0;
+    padding: 1rem;
+    overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--text-medium);
+}
+
+.bibtex-copy {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--border-light);
+    border-radius: 6px;
     background: white;
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
+    color: var(--text-medium);
+    font-family: inherit;
+    font-size: 0.75rem;
+    cursor: pointer;
 }
 
-.publication-placeholder h4 {
-    font-size: 1.5rem;
-    font-weight: 600;
+.bibtex-copy:hover {
     color: var(--primary-color);
-    margin-bottom: 1rem;
-}
-
-.publication-placeholder p {
-    font-size: 1.125rem;
-    line-height: 1.6;
-    max-width: 600px;
-    margin: 0 auto;
+    border-color: var(--primary-color);
 }
 
 /* Contact Section */
 .contact {
-    background: var(--background-light);
+    background: var(--background-white);
 }
 
 .contact-content {
     text-align: center;
-    max-width: 600px;
+    max-width: 1200px;
     margin: 0 auto;
-}
-
-.contact-text p {
-    font-size: 1.125rem;
-    color: var(--text-light);
-    margin-bottom: 2rem;
-    line-height: 1.7;
 }
 
 .contact-links {
     display: flex;
     justify-content: center;
     gap: 1.5rem;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
 }
 
 .contact-link {
@@ -1225,50 +1189,28 @@ section {
         opacity: 0;
         transform: translateY(30px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
-    }
-}
-
-@keyframes fadeInLeft {
-    from {
-        opacity: 0;
-        transform: translateX(-30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-@keyframes fadeInRight {
-    from {
-        opacity: 0;
-        transform: translateX(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-@keyframes pulse {
-    0%, 100% {
-        opacity: 1;
-    }
-    50% {
-        opacity: 0.5;
     }
 }
 
 @keyframes bounce {
-    0%, 20%, 53%, 80%, 100% {
+
+    0%,
+    20%,
+    53%,
+    80%,
+    100% {
         transform: translateY(0);
     }
-    40%, 43% {
+
+    40%,
+    43% {
         transform: translateY(-10px);
     }
+
     70% {
         transform: translateY(-5px);
     }
@@ -1284,13 +1226,9 @@ img:not([src]) {
 }
 
 /* Focus styles for accessibility */
-*:focus {
-    outline: 2px solid var(--primary-color);
+:focus-visible {
+    outline: 2px solid var(--secondary-color);
     outline-offset: 2px;
-}
-
-a:focus, button:focus {
-    outline-color: var(--secondary-color);
 }
 
 /* Enhanced hover states */
@@ -1355,34 +1293,22 @@ a:focus, button:focus {
         font-size: 2.5rem;
     }
 
+    .hero::before {
+        width: 114px;
+        height: 25px;
+    }
+
     .about-content {
         flex-direction: column;
         gap: 2rem;
-    }
-
-    .about-stats {
-        flex-direction: row;
-        justify-content: space-around;
     }
 
     .contact-links {
         gap: 1rem;
     }
 
-    .hero-buttons {
-        justify-content: center;
-    }
-
     .hero-social {
         justify-content: center;
-    }
-
-    .projects-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .skills-grid {
-        grid-template-columns: 1fr;
     }
 
     .experience-list {
@@ -1429,6 +1355,16 @@ a:focus, button:focus {
         border-width: 6px;
     }
 
+    .teaching-list li {
+        flex-wrap: wrap;
+        gap: 0 0.75rem;
+    }
+
+    .teaching-role {
+        min-width: 0;
+        width: 100%;
+    }
+
     .education-header {
         flex-direction: column;
         gap: 0.25rem;
@@ -1465,17 +1401,19 @@ a:focus, button:focus {
     .section-title {
         font-size: 2rem;
     }
+}
 
-    .about-stats {
-        flex-direction: column;
-        gap: 1rem;
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
     }
 
-    .skill-category {
-        padding: 1.5rem;
-    }
-
-    .project-content {
-        padding: 1rem;
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }
