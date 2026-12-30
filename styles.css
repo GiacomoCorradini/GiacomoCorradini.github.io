@@ -743,6 +743,19 @@ section {
     flex: 1;
 }
 
+.teaching-course a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--border-color);
+    text-underline-offset: 3px;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.teaching-course a:hover {
+    color: var(--primary-color);
+    text-decoration-color: var(--primary-color);
+}
+
 .teaching-years {
     flex-shrink: 0;
     color: var(--text-light);
